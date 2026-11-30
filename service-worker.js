@@ -1,4 +1,4 @@
-const CACHE = "cwh-pwa-v3";
+const CACHE = "cwh-pwa-v4";
 
 const ASSETS = [
   "./",
@@ -10,7 +10,6 @@ const ASSETS = [
   "./icon-512.png"
 ];
 
-// Install new version
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
@@ -19,27 +18,22 @@ self.addEventListener("install", event => {
   );
 });
 
-// Activate new version and remove older website caches
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key =>
-            key.startsWith("cwh-pwa-") && key !== CACHE
-          )
+          .filter(key => key.startsWith("cwh-pwa-") && key !== CACHE)
           .map(key => caches.delete(key))
       )
     ).then(() => self.clients.claim())
   );
 });
 
-// Fetch updated files from the server
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-
   if (url.origin !== self.location.origin) return;
 
   const updateFirst =
@@ -52,12 +46,8 @@ self.addEventListener("fetch", event => {
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-
-            caches.open(CACHE).then(cache =>
-              cache.put(event.request, copy)
-            );
+            caches.open(CACHE).then(cache => cache.put(event.request, copy));
           }
-
           return response;
         })
         .catch(() =>
@@ -66,7 +56,6 @@ self.addEventListener("fetch", event => {
           )
         )
     );
-
     return;
   }
 
