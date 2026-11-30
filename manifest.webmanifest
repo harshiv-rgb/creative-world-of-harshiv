@@ -1,7 +1,7 @@
 {
   "name": "The Creative World of Harshiv",
   "short_name": "Creative World",
-  "description": "Independent handmade shopping app. Cash on Delivery only.",
+  "description": "Shop handmade creations. Google Pay / UPI with manual payment verification.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
