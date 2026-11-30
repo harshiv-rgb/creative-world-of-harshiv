@@ -2093,3 +2093,31 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+
+/* CUSTOMER RECEIPTS AND ORDER TRACKING */
+document.addEventListener("click", async event => {
+  const printButton = event.target.closest("[data-print-receipt]");
+  if (printButton) {
+    const card = printButton.closest(".order-card");
+    if (!card) return;
+    document.querySelectorAll(".order-card").forEach(el => el.classList.toggle("print-target", el === card));
+    window.print();
+    document.querySelectorAll(".order-card").forEach(el => el.classList.remove("print-target"));
+    return;
+  }
+  const saveStatusButton = event.target.closest("[data-save-order-status]");
+  if (saveStatusButton) {
+    if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) { toast("Admin access required."); return; }
+    const id = saveStatusButton.dataset.saveOrderStatus;
+    const select = document.querySelector(`[data-order-status="${CSS.escape(id)}"]`);
+    const allowed = ["Payment Pending","Confirmed","Processing","Shipped","Out for Delivery","Delivered","Cancelled"];
+    const status = select?.value;
+    if (!allowed.includes(status)) { toast("Choose a valid order status."); return; }
+    saveStatusButton.disabled = true;
+    try { await updateDoc(doc(db, "orders", id), { status, statusUpdatedAt: new Date().toISOString() }); toast("Order status updated."); }
+    catch (error) { console.error("Order status update error:", error); toast("Could not update order status."); saveStatusButton.disabled = false; }
+  }
+});
+
+const footerYear = document.getElementById("footerYear");
+if (footerYear) footerYear.textContent = String(new Date().getFullYear());
