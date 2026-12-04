@@ -1,15 +1,18 @@
-THE CREATIVE WORLD OF HARSHIV — UPDATED WEBSITE FILES
+# The Creative World of Harshiv — Updated Shop Files
 
-Included: index.html, styles.css, app.js, service-worker.js, manifest.webmanifest, firestore.rules.
+Included:
+- `index.html` — adds a Policies navigation tab and readable policy page.
+- `app.js` — improves UPI payment fallback instructions while keeping manual payment verification.
+- `styles.css` — styles the policy page and mobile layout.
 
-Deploy the five website files to the root of your GitHub Pages repository. Keep icon-192.png and icon-512.png in that same root folder. Publish firestore.rules separately in Firebase Console > Firestore Database > Rules.
+## Before publishing
+1. Replace the three existing files in your GitHub Pages repository with these versions.
+2. Keep your existing Firebase configuration and current Firestore rules unchanged.
+3. Test the shop, cart, customer login, admin login, order history and payment flow.
+4. Test UPI from a phone that has a UPI app installed. A browser cannot guarantee that a UPI app will open or that a payment will succeed.
+5. Review every policy and confirm that the 10-day request window, contact details, cancellation handling and refund process match how your shop actually operates.
 
-Added: About Us, Why Shop With Us, Shipping Policy, Return/Replacement/Refund request policy, honest reviews placeholder, order tracking statuses, admin status controls, printable order receipt, and updated footer.
+## Payment safety
+The app saves the order as `Pending Verification` before attempting to open a UPI app. It does not automatically mark a payment as Paid. Verify the transaction in the shop's bank/UPI records before marking it Paid. Never ask customers for their UPI PIN or OTP.
 
-Payment remains Google Pay / UPI with manual verification. The manifest now reflects this (not Cash on Delivery). Admin can update order status in the dashboard. Customer tracking displays the status saved on each order.
-
-The 10-day period is a request window, not an automatic refund guarantee. Requests are reviewed by the shop. Confirm this policy with a parent/guardian before publishing.
-
-No fake reviews are included. Customer reviews can be added after genuine feedback and permission to publish are received.
-
-The ZIP does not include icon images because they were not provided. Retain your existing icon files.
+The current Firestore rules were not changed in this package.
