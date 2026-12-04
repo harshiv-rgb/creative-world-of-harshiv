@@ -738,7 +738,7 @@ function updatePaymentInstructions() {
   box.innerHTML = `
     <div class="gpay-payment-box">
       <h3>Pay using UPI</h3>
-      <p>Press <b>Pay Now</b> to open your UPI app chooser with the shop UPI ID and exact amount prefilled.</p>
+      <p>Press <b>Pay Now</b> to try opening a supported UPI app with the shop UPI ID and exact amount prefilled. If no app opens, copy the UPI ID and enter the amount in your UPI app manually.</p>
       <div class="gpay-number-row"><strong class="gpay-number">${UPI_ID}</strong><button type="button" id="copyGpayNumber" class="secondary-btn">Copy UPI ID</button></div>
       <p class="payment-warning">Before approving, verify that the recipient shown in your UPI app is exactly this UPI ID.</p>
       <p class="tiny muted">Your payment request is saved first as Pending Verification. The shop administrator will verify the payment using the shop bank/UPI records and mark it Paid. Only then will the Confirm Order & Send WhatsApp button appear in My Account.</p>
@@ -790,8 +790,30 @@ $("#checkoutForm")?.addEventListener("submit", async e => {
   try {
     await setDoc(doc(db,"orders",id),order);
     const params=new URLSearchParams({pa:UPI_ID,pn:"The Creative World of Harshiv",am:subtotal.toFixed(2),cu:"INR",tn:`Order ${id}`,tr:id});
-    toast("Payment request saved. Opening your UPI app...");
-    window.location.href=`upi://pay?${params.toString()}`;
+    const upiUrl=`upi://pay?${params.toString()}`;
+    const paymentBox=$("#gpayInstructions");
+    if(paymentBox){
+      paymentBox.innerHTML=`
+        <div class="gpay-payment-box">
+          <h3>Payment request saved</h3>
+          <p><strong>Order ID:</strong> ${escapeHtml(id)}</p>
+          <p><strong>Exact amount:</strong> ${money(subtotal)}</p>
+          <div class="gpay-number-row">
+            <strong class="gpay-number">${escapeHtml(UPI_ID)}</strong>
+            <button type="button" id="copyGpayNumber" class="secondary-btn">Copy UPI ID</button>
+          </div>
+          <p class="payment-warning">Before approving, verify that the recipient is exactly ${escapeHtml(UPI_ID)} and the amount is ${money(subtotal)}.</p>
+          <a class="primary-btn wide payment-open-link" href="${escapeHtml(upiUrl)}">Try opening a UPI app again</a>
+          <p class="tiny muted">If the link does not open, open Google Pay or another UPI app yourself, choose the option to pay to a UPI ID, enter the ID and exact amount above, and check the recipient before paying.</p>
+          <p class="tiny muted">Your order remains Pending Verification until the shop checks its bank/UPI records. Do not make another payment just because this page still shows Pending Verification.</p>
+        </div>`;
+      $("#copyGpayNumber")?.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(UPI_ID); toast("Shop UPI ID copied."); }
+        catch { toast("Shop UPI ID: " + UPI_ID); }
+      });
+    }
+    toast("Order request saved. Trying to open your UPI app...");
+    window.location.href=upiUrl;
   } catch(error) {
     console.error("Payment request error:",error);
     toast("Payment request could not be saved. Please try again.");
