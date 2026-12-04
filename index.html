@@ -59,12 +59,13 @@
     <button class="nav-btn active" data-view="shop">Shop</button>
     <button class="nav-btn" data-view="cart">Cart <span id="cartCount">0</span></button>
     <button class="nav-btn" data-view="account">My Account</button>
+    <button class="nav-btn" data-view="policies">Policies</button>
     <button class="nav-btn" data-view="admin">Admin</button>
   </nav>
 </header>
 
 <div class="policy-announcement" aria-label="Returns, replacements and refunds available. Please read our policy.">
-  <span>Returns, Replacements &amp; Refunds Available – Please Read Our Policy.</span>
+  <span>Return and replacement requests are reviewed under our shop policy – Please Read Before Ordering.</span>
 </div>
 
 <main>
@@ -336,6 +337,128 @@
 </section>
 
 
+
+<!-- POLICIES PAGE -->
+<section id="policiesView" class="view hidden section">
+  <p class="eyebrow">CLEAR INFORMATION BEFORE YOU ORDER</p>
+  <h1 class="page-title">Shop Policies</h1>
+  <p class="policy-intro">
+    Please read these policies before placing an order. If anything is unclear,
+    contact the shop before making a payment.
+  </p>
+
+  <div class="policy-layout">
+    <nav class="policy-index" aria-label="Policy sections">
+      <a href="#privacy-policy">Privacy</a>
+      <a href="#terms-policy">Terms &amp; Conditions</a>
+      <a href="#payment-policy">Payments</a>
+      <a href="#shipping-policy">Shipping</a>
+      <a href="#returns-policy">Returns &amp; Refunds</a>
+      <a href="#cancellation-policy">Cancellations</a>
+      <a href="#support-policy">Contact &amp; Support</a>
+    </nav>
+
+    <div class="policy-list">
+      <article class="policy-card" id="privacy-policy">
+        <h2>Privacy Policy</h2>
+        <p>When you create an account or place an order, the shop may receive your name,
+        email address, phone number, delivery address, order details and customization
+        instructions. This information is used to manage your account, process orders,
+        verify payments, arrange delivery and respond to support requests.</p>
+        <p>Your UPI PIN, bank password and banking login credentials are not needed by
+        this shop. Never share them with the shop or anyone claiming to provide support.</p>
+        <p>For a request to correct your contact details or ask about your order information,
+        contact <a href="mailto:harshivnadya@gmail.com">harshivnadya@gmail.com</a>.</p>
+      </article>
+
+      <article class="policy-card" id="terms-policy">
+        <h2>Terms &amp; Conditions</h2>
+        <ul>
+          <li>Review the product description, displayed price, customization details and
+          these policies before ordering.</li>
+          <li>Product prices shown in the shop include delivery charges. The checkout total
+          is based on the products in your cart.</li>
+          <li>Handmade items may have small variations. Any important customization
+          requirement should be written clearly at checkout.</li>
+          <li>An order is not treated as paid or confirmed merely because a UPI app was
+          opened or the customer returned to this website.</li>
+          <li>Please provide accurate contact and delivery information so the shop can
+          contact you about your order.</li>
+        </ul>
+      </article>
+
+      <article class="policy-card" id="payment-policy">
+        <h2>Payment Policy — Google Pay / UPI</h2>
+        <p>The checkout currently accepts Google Pay / UPI. The shop UPI ID displayed at
+        checkout is <strong>varunshilpa90@okhdfcbank</strong>.</p>
+        <ol>
+          <li>Check the UPI ID and exact amount displayed in your UPI app before approving
+          the payment.</li>
+          <li>Complete the payment inside your UPI app. If the app chooser does not open,
+          use the copy-UPI-ID and amount details shown at checkout and open your UPI app
+          yourself.</li>
+          <li>After you return to the shop, the order may show
+          <strong>Pending Verification</strong>. This means the shop has received the
+          order request; it does not mean payment has been received.</li>
+          <li>The shop checks its bank/UPI records and updates the payment status. The
+          order can be confirmed only after the shop marks the payment as Paid.</li>
+        </ol>
+        <div class="policy-alert">
+          Never share your UPI PIN, OTP, bank password or screen-sharing access.
+          The shop will never need your UPI PIN to verify a payment. UPI availability
+          and successful payment depend on your bank, UPI app and network.
+        </div>
+        <p>Do not pay again just because the order is still pending. First check your
+        UPI app/bank transaction history and contact support with your order ID if
+        you are unsure whether the payment went through.</p>
+      </article>
+
+      <article class="policy-card" id="shipping-policy">
+        <h2>Shipping Policy</h2>
+        <p>Delivery charges are included in the product prices displayed in the shop.
+        Orders are processed after payment verification and order confirmation.</p>
+        <p>Delivery availability and an estimated delivery date will be shared using
+        the contact details provided with the order. Delivery times can vary by
+        destination and delivery service. Contact the shop if you need an update.</p>
+      </article>
+
+      <article class="policy-card" id="returns-policy">
+        <h2>Return, Replacement &amp; Refund Policy</h2>
+        <p>You may submit a return or replacement request through My Account within
+        10 days of receiving your order. The request will be reviewed by the shop.</p>
+        <p>Submitting a request does not automatically mean it has been approved.
+        The shop will contact you about the decision and, if approved, the available
+        replacement or refund arrangement.</p>
+        <p>For help, include your order ID and contact the shop at
+        <a href="mailto:harshivnadya@gmail.com">harshivnadya@gmail.com</a>.</p>
+      </article>
+
+      <article class="policy-card" id="cancellation-policy">
+        <h2>Cancellation Policy</h2>
+        <p>If you need to cancel an order, contact the shop as soon as possible and
+        provide your order ID. Whether cancellation is possible may depend on whether
+        preparation or dispatch has already started. The shop will confirm the outcome
+        and any applicable refund arrangement directly.</p>
+      </article>
+
+      <article class="policy-card" id="support-policy">
+        <h2>Contact &amp; Customer Support</h2>
+        <p>For questions about products, payments, delivery, returns or your order,
+        contact the shop and include your order ID where possible.</p>
+        <p><strong>Email:</strong>
+          <a href="mailto:harshivnadya@gmail.com">harshivnadya@gmail.com</a>
+        </p>
+        <p><strong>Phone:</strong> <a href="tel:+919780736653">+91 97807 36653</a></p>
+        <p><strong>WhatsApp:</strong>
+          <a href="https://wa.me/919780736653" target="_blank" rel="noopener">Contact the shop on WhatsApp</a>
+        </p>
+      </article>
+    </div>
+  </div>
+  <p class="policy-updated tiny muted">Please contact the shop if you need clarification before placing an order.</p>
+</section>
+
+
 <!-- ADMIN PAGE -->
 
 <section id="adminView" class="view hidden section">
@@ -482,7 +605,7 @@
 <footer class="site-footer">
   <div class="footer-main">
     <div><b>THE CREATIVE WORLD OF HARSHIV</b><p>Small handmade creations, shared with care.</p></div>
-    <div class="footer-links"><a href="#catalog">Shop</a><a href="#trust-section">About &amp; Policies</a><a href="mailto:harshivnadya@gmail.com">Support</a></div>
+    <div class="footer-links"><a href="#catalog">Shop</a><button type="button" class="footer-policy-btn" data-view="policies">Policies</button><a href="mailto:harshivnadya@gmail.com">Support</a></div>
   </div>
   <div class="footer-support"><span>Need help? Contact us:</span><a href="mailto:harshivnadya@gmail.com">harshivnadya@gmail.com</a></div>
   <small>Google Pay / UPI • Manual payment verification • Please review the shop policies before ordering.</small>
