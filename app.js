@@ -2095,6 +2095,10 @@ renderCart();
 renderProducts();
 updateCustomizationDisplay();
 
+// Open My Orders first so customers can sign in or register.
+// Firebase authentication will show their existing orders if already signed in.
+show("account");
+
 
 /* SERVICE WORKER */
 
