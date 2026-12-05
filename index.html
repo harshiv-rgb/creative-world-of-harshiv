@@ -58,7 +58,7 @@
   <nav>
     <button class="nav-btn active" data-view="shop">Shop</button>
     <button class="nav-btn" data-view="cart">Cart <span id="cartCount">0</span></button>
-    <button class="nav-btn" data-view="account">My Account</button>
+    <button class="nav-btn" data-view="account">My Orders</button>
     <button class="nav-btn" data-view="policies">Policies</button>
     <button class="nav-btn" data-view="admin">Admin</button>
   </nav>
@@ -99,22 +99,6 @@
       <div class="craft c3">♥<small>Made for you</small></div>
     </div>
   </div>
-
-  <section id="trust-section" class="trust-section section" aria-label="About our shop and customer information">
-    <div class="section-head">
-      <div><p class="eyebrow">A LITTLE ABOUT US</p><h2>Thoughtful handmade creations</h2></div>
-    </div>
-    <div class="trust-grid">
-      <article class="trust-card"><h3>About Us</h3><p>The Creative World of Harshiv is a small creative shop offering handmade gifts, useful craft items and school-project creations. Each listing includes product details and its price so customers can review an item before ordering.</p></article>
-      <article class="trust-card"><h3>Why Shop With Us</h3><ul><li>Product details and prices shown before checkout.</li><li>Optional customization requests.</li><li>Order history and payment status in My Account.</li><li>Direct support by email, phone or WhatsApp.</li></ul></article>
-      <article class="trust-card"><h3>Shipping Policy</h3><p>Orders are processed after payment is verified and the order is confirmed. Delivery availability and an estimated delivery date will be shared through the contact details provided with the order. Delivery charges are included in the displayed product total unless an order detail states otherwise.</p></article>
-      <article class="trust-card"><h3>Returns, Replacements &amp; Refunds</h3><p>Customers may submit a return or replacement request from My Account within 10 days of receiving an order. Each request is reviewed by the shop. Approval, available remedy and any refund arrangement will be communicated directly. Submitting a request does not itself mean it has been approved.</p><p class="tiny muted">For help, contact <a href="mailto:harshivnadya@gmail.com">harshivnadya@gmail.com</a>.</p></article>
-    </div>
-    <div class="trust-bottom-grid">
-      <article class="trust-card review-card"><h3>Customer Reviews</h3><p>We value honest feedback. Customer reviews will appear here when genuine feedback has been received and permission to publish it has been given. No sample or unverified reviews are displayed.</p><span class="review-note">Reviews coming soon</span></article>
-      <article class="trust-card"><h3>Safe &amp; Clear Payments</h3><p>Checkout currently accepts Google Pay / UPI. Payments are manually checked by the shop before an order is marked paid and confirmed. Never share your UPI PIN or banking password with anyone.</p></article>
-    </div>
-  </section>
 
   <section class="section" id="catalog">
 
@@ -232,7 +216,7 @@
 
       <p class="tiny muted">
         Extra charges for over customization. To see any extra
-        charges, go to the My Account tab and check your order
+        charges, go to the My Orders tab and check your order
         details after one day of ordering.
       </p>
 
@@ -252,7 +236,7 @@
 
       <p class="tiny muted">
         First complete the UPI payment. After the shop verifies it,
-        confirm your order from My Account to open WhatsApp.
+        confirm your order from My Orders to open WhatsApp.
       </p>
 
     </form>
@@ -265,7 +249,7 @@
 <section id="accountView" class="view hidden section">
 
   <p class="eyebrow">CUSTOMER ACCOUNT</p>
-  <h1 class="page-title">My Account & Orders</h1>
+  <h1 class="page-title">My Orders</h1>
 
   <div id="customerLogin">
     <p class="muted">
@@ -349,16 +333,53 @@
 
   <div class="policy-layout">
     <nav class="policy-index" aria-label="Policy sections">
+      <a href="#about-shop">About Us</a>
+      <a href="#why-shop">Why Shop With Us</a>
       <a href="#privacy-policy">Privacy</a>
       <a href="#terms-policy">Terms &amp; Conditions</a>
       <a href="#payment-policy">Payments</a>
+      <a href="#safe-payments-policy">Safe &amp; Clear Payments</a>
       <a href="#shipping-policy">Shipping</a>
+      <a href="#reviews-policy">Customer Reviews</a>
       <a href="#returns-policy">Returns &amp; Refunds</a>
       <a href="#cancellation-policy">Cancellations</a>
       <a href="#support-policy">Contact &amp; Support</a>
     </nav>
 
     <div class="policy-list">
+      <article class="policy-card" id="about-shop">
+        <h2>About Us</h2>
+        <p>The Creative World of Harshiv is a small creative shop offering handmade gifts,
+        useful craft items and school-project creations. Each listing includes product
+        details and its price so customers can review an item before ordering.</p>
+      </article>
+
+      <article class="policy-card" id="why-shop">
+        <h2>Why Shop With Us</h2>
+        <ul>
+          <li>Product details and prices are shown before checkout.</li>
+          <li>Optional customization requests are available.</li>
+          <li>Customers can view order history and payment status in My Orders.</li>
+          <li>Support is available by email, phone or WhatsApp.</li>
+        </ul>
+      </article>
+
+      <article class="policy-card" id="reviews-policy">
+        <h2>Customer Reviews</h2>
+        <p>We value honest feedback. Customer reviews will appear here when genuine
+        feedback has been received and permission to publish it has been given.
+        No sample or unverified reviews are displayed.</p>
+        <p><strong>Reviews coming soon.</strong></p>
+      </article>
+
+      <article class="policy-card" id="safe-payments-policy">
+        <h2>Safe &amp; Clear Payments</h2>
+        <p>Checkout currently accepts Google Pay / UPI. Payments are manually checked
+        by the shop before an order is marked paid and confirmed.</p>
+        <p>Never share your UPI PIN, OTP or banking password with anyone. The shop
+        does not need these details to verify a payment.</p>
+      </article>
+
       <article class="policy-card" id="privacy-policy">
         <h2>Privacy Policy</h2>
         <p>When you create an account or place an order, the shop may receive your name,
@@ -424,7 +445,7 @@
 
       <article class="policy-card" id="returns-policy">
         <h2>Return, Replacement &amp; Refund Policy</h2>
-        <p>You may submit a return or replacement request through My Account within
+        <p>You may submit a return or replacement request through My Orders within
         10 days of receiving your order. The request will be reviewed by the shop.</p>
         <p>Submitting a request does not automatically mean it has been approved.
         The shop will contact you about the decision and, if approved, the available
