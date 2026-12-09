@@ -51,6 +51,10 @@ const storage = getStorage(firebaseApp);
 
 const ADMIN_UID = "7SgbiCsfqFS2WsxFV2sNXdBtCsR2";
 
+// This PIN only reveals the admin-login entry point; Firebase still authorizes admins.
+const ADMIN_REVEAL_PIN = "1213";
+let adminEntryUnlocked = false;
+
 const shopSettingsRef = doc(db, "settings", "shop");
 const productsRef = collection(db, "products");
 const ordersRef = collection(db, "orders");
@@ -464,6 +468,10 @@ function show(view) {
     $("#authGate")?.classList.remove("hidden");
     return;
   }
+  if (view === "admin" && !adminEntryUnlocked && !isAdmin) {
+    toast("Enter the admin PIN in the search bar first.");
+    return;
+  }
   document.querySelectorAll(".view").forEach(x => {
     x.classList.add("hidden");
   });
@@ -589,11 +597,49 @@ function renderProducts() {
 }
 
 function runProductSearch() {
-  productSearchTerm = $("#productSearch")?.value || "";
+  const searchInput = $("#productSearch");
+  const entered = (searchInput?.value || "").trim();
+
+  // The PIN is a hidden shortcut only. It does not authenticate an admin.
+  if (entered === ADMIN_REVEAL_PIN) {
+    adminEntryUnlocked = true;
+    searchInput.value = "";
+    productSearchTerm = "";
+    renderProducts();
+    revealAdminLoginButton();
+    toast("Admin login option revealed.");
+    return;
+  }
+
+  productSearchTerm = entered;
   renderProducts();
-  if (productSearchTerm.trim()) {
+  if (productSearchTerm) {
     $("#catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+}
+
+function revealAdminLoginButton() {
+  if (!currentUser) return;
+  const search = $(".header-search");
+  if (!search) return;
+
+  let button = $("#hiddenAdminEntryBtn");
+  if (!button) {
+    button = document.createElement("button");
+    button.id = "hiddenAdminEntryBtn";
+    button.type = "button";
+    button.className = "hidden-admin-entry";
+    button.textContent = "Admin Login";
+    button.addEventListener("click", () => {
+      if (!currentUser) {
+        $("#authGate")?.classList.remove("hidden");
+        return;
+      }
+      show("admin");
+    });
+    search.insertAdjacentElement("afterend", button);
+  }
+  button.classList.remove("hidden");
 }
 $("#productSearch")?.addEventListener("input", () => {
   productSearchTerm = $("#productSearch").value;
@@ -1235,6 +1281,7 @@ $("#loginForm")?.addEventListener("submit", async e => {
     }
 
     toast("Admin login successful!");
+    show("admin");
 
   } catch (error) {
     console.error("Admin login error:", error);
@@ -1297,6 +1344,8 @@ onAuthStateChanged(auth, user => {
   if (gate) gate.classList.toggle("hidden", Boolean(user));
   document.body.classList.toggle("signed-out", !user);
   if (!user) {
+    adminEntryUnlocked = false;
+    $("#hiddenAdminEntryBtn")?.remove();
     closeProductDetails();
     document.querySelectorAll(".view").forEach(x => x.classList.add("hidden"));
   } else if (!previousUser) {
