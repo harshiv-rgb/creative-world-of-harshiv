@@ -1237,3 +1237,26 @@ a{color:#007185}
  .auth-gate-card{padding:23px 19px}
  .hero{padding:38px 20px}
 }
+
+
+/* Hidden admin entry revealed only after the correct search-bar PIN is submitted */
+.hidden-admin-entry {
+  border: 1px solid #f3a847;
+  background: #fff3cd;
+  color: #131921;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+.hidden-admin-entry:hover {
+  background: #ffe0a3;
+}
+@media (max-width: 700px) {
+  .hidden-admin-entry {
+    margin: 8px 0 0;
+  }
+}
