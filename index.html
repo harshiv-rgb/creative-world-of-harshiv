@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#a6262d">
+<meta name="theme-color" content="#131921">
 <meta name="description" content="Shop handmade creations from The Creative World of Harshiv.">
 <title>The Creative World of Harshiv</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -46,6 +46,28 @@
 
 <body>
 
+<div id="authGate" class="auth-gate" aria-labelledby="gateTitle">
+  <div class="auth-gate-card">
+    <div class="gate-brand"><span class="brand-mark">CW</span><div><b>THE CREATIVE WORLD</b><small>OF HARSHIV</small></div></div>
+    <p class="gate-kicker">WELCOME TO OUR SHOP</p>
+    <h1 id="gateTitle">Sign in to continue</h1>
+    <p class="gate-description">Please sign in or create an account to explore the shop and manage your orders.</p>
+    <form id="gateLoginForm" class="gate-form">
+      <label>Email address<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary-btn wide" type="submit">Sign in securely</button>
+    </form>
+    <div class="gate-divider"><span>NEW CUSTOMER?</span></div>
+    <form id="gateRegisterForm" class="gate-form">
+      <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+      <label>Create password<input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+      <button class="gate-create-btn wide" type="submit">Create your account</button>
+    </form>
+    <p class="gate-footnote">Your account keeps your orders connected to you.</p>
+  </div>
+</div>
+
+
 <header class="topbar">
   <a class="brand" href="#" aria-label="Home">
     <span class="brand-mark">CW</span>
@@ -55,6 +77,10 @@
     </span>
   </a>
 
+  <div class="header-search" role="search">
+    <input id="productSearch" type="search" placeholder="Search handmade products..." aria-label="Search products">
+    <button id="productSearchBtn" type="button" aria-label="Search">⌕</button>
+  </div>
   <nav>
     <button class="nav-btn active" data-view="shop">Shop</button>
     <button class="nav-btn" data-view="cart">Cart <span id="cartCount">0</span></button>
@@ -250,57 +276,6 @@
 
   <p class="eyebrow">CUSTOMER ACCOUNT</p>
   <h1 class="page-title">My Orders</h1>
-
-  <div id="customerLogin">
-    <p class="muted">
-      Create an account or sign in to place orders
-      and view your order history.
-    </p>
-
-    <div class="customer-auth-grid">
-
-      <div class="panel">
-        <h2>Customer sign in</h2>
-
-        <form id="customerLoginForm">
-          <label>
-            Email address
-            <input name="email" type="email" autocomplete="email" required>
-          </label>
-
-          <label>
-            Password
-            <input name="password" type="password" autocomplete="current-password" required>
-          </label>
-
-          <button class="primary-btn wide" type="submit">Sign in</button>
-        </form>
-      </div>
-
-      <div class="panel">
-        <h2>Create an account</h2>
-
-        <form id="customerRegisterForm">
-          <label>
-            Email address
-            <input name="email" type="email" autocomplete="email" required>
-          </label>
-
-          <label>
-            Create password
-            <input name="password" type="password" minlength="6" autocomplete="new-password" required>
-          </label>
-
-          <small class="tiny muted">
-            Password must contain at least 6 characters.
-          </small>
-
-          <button class="primary-btn wide" type="submit">Create account</button>
-        </form>
-      </div>
-
-    </div>
-  </div>
 
   <div id="customerAccount" class="hidden">
     <div class="panel">
