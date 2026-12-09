@@ -460,6 +460,10 @@ onSnapshot(productsRef, async snapshot => {
 /* NAVIGATION */
 
 function show(view) {
+  if (!currentUser) {
+    $("#authGate")?.classList.remove("hidden");
+    return;
+  }
   document.querySelectorAll(".view").forEach(x => {
     x.classList.add("hidden");
   });
@@ -485,6 +489,7 @@ document.querySelectorAll(".nav-btn").forEach(b => {
 
 document.querySelectorAll("[data-go]").forEach(b => {
   b.addEventListener("click", () => {
+    if (!currentUser) { $("#authGate")?.classList.remove("hidden"); return; }
     document.getElementById("catalog").scrollIntoView({
       behavior: "smooth"
     });
@@ -530,8 +535,15 @@ function addToCart(id) {
 
 /* DISPLAY PRODUCTS */
 
+let productSearchTerm = "";
+
 function renderProducts() {
-  $("#productGrid").innerHTML = products.map(p => `
+  const term = productSearchTerm.trim().toLowerCase();
+  const visibleProducts = products.filter(p =>
+    !term || String(p.name || "").toLowerCase().includes(term) ||
+    String(p.description || "").toLowerCase().includes(term)
+  );
+  $("#productGrid").innerHTML = visibleProducts.length ? visibleProducts.map(p => `
     <article class="product">
       <button
         type="button"
@@ -563,7 +575,7 @@ function renderProducts() {
         </button>
       </div>
     </article>
-  `).join("");
+  `).join("") : `<div class="panel search-empty">No products found. Try another search.</div>`;
 
   document.querySelectorAll("[data-add]").forEach(b => {
     b.addEventListener("click", () => addToCart(b.dataset.add));
@@ -575,6 +587,22 @@ function renderProducts() {
     });
   });
 }
+
+function runProductSearch() {
+  productSearchTerm = $("#productSearch")?.value || "";
+  renderProducts();
+  if (productSearchTerm.trim()) {
+    $("#catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+$("#productSearch")?.addEventListener("input", () => {
+  productSearchTerm = $("#productSearch").value;
+  renderProducts();
+});
+$("#productSearchBtn")?.addEventListener("click", runProductSearch);
+$("#productSearch")?.addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); runProductSearch(); }
+});
 
 
 /* DISPLAY CART */
@@ -854,19 +882,15 @@ function listenToCustomerOrders(uid) {
 
 
 function renderCustomerAccount() {
-  const loginPanel = $("#customerLogin");
   const accountPanel = $("#customerAccount");
   const orderContainer = $("#customerOrders");
 
   if (!currentUser || currentUser.uid === ADMIN_UID) {
-    loginPanel?.classList.remove("hidden");
     accountPanel?.classList.add("hidden");
-
     if (orderContainer) orderContainer.innerHTML = "";
     return;
   }
 
-  loginPanel?.classList.add("hidden");
   accountPanel?.classList.remove("hidden");
 
   const emailDisplay = $("#customerEmail");
@@ -1090,6 +1114,46 @@ function renderCustomerAccount() {
 }
 
 
+/* REQUIRED APP-OPEN SIGN-IN */
+$("#gateLoginForm")?.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = e.target.elements.email.value.trim();
+  const password = e.target.elements.password.value;
+  const button = e.submitter;
+  if (button) button.disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    toast("Signed in successfully!");
+  } catch (error) {
+    console.error("Sign-in error:", error);
+    toast("Sign-in failed. Check your email and password.");
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
+
+$("#gateRegisterForm")?.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = e.target.elements.email.value.trim();
+  const password = e.target.elements.password.value;
+  if (password.length < 6) {
+    toast("Password must contain at least 6 characters.");
+    return;
+  }
+  const button = e.submitter;
+  if (button) button.disabled = true;
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    toast("Account created successfully!");
+  } catch (error) {
+    console.error("Registration error:", error);
+    toast("Could not create account. Please try again.");
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
+
+
 /* CUSTOMER LOGIN */
 
 $("#customerLoginForm")?.addEventListener("submit", async e => {
@@ -1227,7 +1291,17 @@ function listenToOrders() {
 /* AUTHENTICATION STATE */
 
 onAuthStateChanged(auth, user => {
+  const previousUser = currentUser;
   currentUser = user;
+  const gate = $("#authGate");
+  if (gate) gate.classList.toggle("hidden", Boolean(user));
+  document.body.classList.toggle("signed-out", !user);
+  if (!user) {
+    closeProductDetails();
+    document.querySelectorAll(".view").forEach(x => x.classList.add("hidden"));
+  } else if (!previousUser) {
+    show("shop");
+  }
 
   isAdmin = Boolean(
     user && user.uid === ADMIN_UID
