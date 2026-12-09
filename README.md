@@ -1,18 +1,24 @@
-# The Creative World of Harshiv — Updated Shop Files
+THE CREATIVE WORLD OF HARSHIV — AMAZON-INSPIRED REDESIGN
 
 Included:
-- `index.html` — adds a Policies navigation tab and readable policy page.
-- `app.js` — improves UPI payment fallback instructions while keeping manual payment verification.
-- `styles.css` — styles the policy page and mobile layout.
+- index.html
+- styles.css
+- app.js
 
-## Before publishing
-1. Replace the three existing files in your GitHub Pages repository with these versions.
-2. Keep your existing Firebase configuration and current Firestore rules unchanged.
-3. Test the shop, cart, customer login, admin login, order history and payment flow.
-4. Test UPI from a phone that has a UPI app installed. A browser cannot guarantee that a UPI app will open or that a payment will succeed.
-5. Review every policy and confirm that the 10-day request window, contact details, cancellation handling and refund process match how your shop actually operates.
+Changes:
+- Modern navy/white/Amazon-orange inspired design.
+- Search bar at the top filters products by name and description.
+- Full-screen sign-in/create-account gate appears when the app opens.
+- Shop navigation is blocked until Firebase authentication succeeds.
+- My Orders no longer contains the customer sign-in/register form.
+- Existing Firebase product, cart, UPI, order, admin and policy logic is retained.
 
-## Payment safety
-The app saves the order as `Pending Verification` before attempting to open a UPI app. It does not automatically mark a payment as Paid. Verify the transaction in the shop's bank/UPI records before marking it Paid. Never ask customers for their UPI PIN or OTP.
+How to install:
+1. Make a backup of your current GitHub Pages files.
+2. Replace index.html, styles.css and app.js with these three files.
+3. Commit/push the changes to GitHub Pages.
+4. Open the site and sign in with an existing Firebase customer account, or create one.
+5. The admin must sign in using the Firebase account whose UID is configured as ADMIN_UID in app.js.
 
-The current Firestore rules were not changed in this package.
+Important:
+This front-end sign-in gate controls access to the app interface. For real data security, Firebase Firestore and Storage rules must also enforce authentication and customer/admin permissions. Do not make private collections publicly readable.
